@@ -1,0 +1,125 @@
+@import "tailwindcss";
+
+@theme {
+  --color-warm: #F5F2EC;
+  --color-sand: #D8CFC1;
+  --color-charcoal: #292824;
+  --color-stone: #8A806F;
+  --color-cream: #FAF8F4;
+
+  --font-bn: var(--font-hind), "Hind Siliguri", sans-serif;
+  --font-serif-bn: var(--font-noto-serif), "Noto Serif Bengali", Georgia, serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5.5rem;
+}
+
+@media (pointer: fine) {
+  html {
+    overscroll-behavior: none;
+  }
+}
+
+body {
+  background-color: var(--color-warm);
+  color: var(--color-charcoal);
+  font-family: var(--font-bn);
+  font-size: 1.0625rem;
+  line-height: 1.8;
+  -webkit-font-smoothing: antialiased;
+  overflow-wrap: break-word;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-serif-bn);
+  line-height: 1.35;
+  letter-spacing: 0;
+  font-weight: 600;
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+::selection {
+  background-color: var(--color-sand);
+  color: var(--color-charcoal);
+}
+
+a,
+button,
+summary,
+input,
+select,
+textarea {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+[role="dialog"],
+#mobile-navigation {
+  overscroll-behavior: contain;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-charcoal);
+  outline-offset: 3px;
+}
+
+.font-wordmark {
+  font-family: var(--font-serif-bn);
+  letter-spacing: 0.16em;
+}
+
+.eyebrow {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-stone);
+  line-height: 1.5;
+}
+
+.editorial-line {
+  height: 1px;
+  background-color: var(--color-sand);
+}
+
+/* Subtle on-scroll reveal: content stays visible when JS is unavailable. */
+[data-animate="pending"] {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+[data-animate="done"] {
+  opacity: 1;
+  transform: none;
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+
+  [data-animate="pending"],
+  [data-animate="done"] {
+    opacity: 1;
+    transform: none;
+  }
+}
