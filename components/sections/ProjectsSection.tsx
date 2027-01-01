@@ -137,15 +137,7 @@ export default function ProjectsSection() {
 
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
-        setSelectedProject(null);
-        return;
-      }
-      if (event.key === "ArrowLeft") {
-        goToGallery(-1);
-        return;
-      }
-      if (event.key === "ArrowRight") {
-        goToGallery(1);
+        closeProject();
         return;
       }
       if (event.key !== "Tab" || !dialogRef.current) return;
@@ -179,8 +171,20 @@ export default function ProjectsSection() {
     };
   }, [selectedProject]);
 
+  useEffect(() => {
+    if (!selectedProject) return;
+
+    const onArrowKey = (event: KeyboardEvent) => {
+      if (event.key === "ArrowLeft") goToGallery(-1);
+      if (event.key === "ArrowRight") goToGallery(1);
+    };
+
+    window.addEventListener("keydown", onArrowKey);
+    return () => window.removeEventListener("keydown", onArrowKey);
+  }, [selectedProject, galleryIndex]);
+
   const goToContact = () => {
-    setSelectedProject(null);
+    closeProject();
     window.setTimeout(() => {
       document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" });
       window.history.replaceState(null, "", "#contact");
@@ -225,7 +229,7 @@ export default function ProjectsSection() {
           </div>
 
           <p className="shrink-0 text-xs text-stone" aria-live="polite">
-            {toBengaliNumber(visibleProjects.length)}টি প্রজেক্ট দেখানো হচ্ছে
+            {formatNumber.format(visibleProjects.length)}টি প্রজেক্ট দেখানো হচ্ছে
           </p>
         </div>
 
@@ -242,7 +246,7 @@ export default function ProjectsSection() {
         ? createPortal(
             <div
               className="fixed inset-0 z-[80] flex items-start justify-center overflow-y-auto bg-charcoal/70 p-3 backdrop-blur-[2px] [overscroll-behavior:contain] sm:p-6 lg:items-center"
-              onClick={() => setSelectedProject(null)}
+              onClick={closeProject}
             >
               <div
                 ref={dialogRef}
@@ -255,7 +259,7 @@ export default function ProjectsSection() {
                 <button
                   ref={closeButtonRef}
                   type="button"
-                  onClick={() => setSelectedProject(null)}
+                  onClick={closeProject}
                   aria-label="বিস্তারিত বন্ধ করুন"
                   className="absolute right-3 top-3 z-10 inline-flex h-11 w-11 items-center justify-center bg-warm/95 text-charcoal transition-colors hover:bg-white"
                 >
@@ -359,14 +363,14 @@ export default function ProjectsSection() {
                         আরও দৃশ্য
                       </h4>
                       <p className="text-xs text-stone" aria-live="polite">
-                        {toBengaliNumber(galleryIndex + 1)} /{" "}
-                        {toBengaliNumber(selectedProject.gallery.length)}
+                        {formatNumber.format(galleryIndex + 1)} /{" "}
+                        {formatNumber.format(selectedProject.gallery.length)}
                       </p>
                     </div>
                     <div className="relative mt-4 aspect-[16/10] overflow-hidden bg-sand/30">
                       <Image
                         src={selectedProject.gallery[galleryIndex]}
-                        alt={`${selectedProject.title} এর নমুনা দৃশ্য ${toBengaliNumber(
+                        alt={`${selectedProject.title} এর নমুনা দৃশ্য ${formatNumber.format(
                           galleryIndex + 1
                         )}`}
                         fill
