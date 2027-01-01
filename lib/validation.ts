@@ -18,9 +18,9 @@ export function toAsciiDigits(value: string): string {
 export function normalizeBdPhone(value: string): string {
   let cleaned = toAsciiDigits(value).replace(/[\s\-().]/g, "");
   if (cleaned.startsWith("+880")) {
-    cleaned = cleaned.slice(4);
+    cleaned = `0${cleaned.slice(4)}`;
   } else if (cleaned.startsWith("880")) {
-    cleaned = cleaned.slice(3);
+    cleaned = `0${cleaned.slice(3)}`;
   }
   return cleaned;
 }

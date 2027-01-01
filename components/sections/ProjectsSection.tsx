@@ -192,7 +192,7 @@ export default function ProjectsSection() {
   };
 
   return (
-    <section id="projects" className="scroll-mt-20 bg-warm py-20 lg:py-28">
+    <section id="projects" className="scroll-mt-20 bg-warm py-20 lg:py-24">
       <div className="mx-auto max-w-[1200px] px-5 sm:px-8 lg:px-10">
         <SectionHeading
           eyebrow="নমুনা প্রজেক্ট"
@@ -204,7 +204,7 @@ export default function ProjectsSection() {
 
         <div className="mt-10 flex flex-col gap-4 border-y border-sand py-4 sm:flex-row sm:items-center sm:justify-between">
           <div
-            className="flex gap-2 overflow-x-auto pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:flex-wrap md:overflow-visible md:pb-0"
+            className="flex gap-2 overflow-x-auto pb-1 pr-6 [mask-image:linear-gradient(to_right,black_88%,transparent)] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:flex-wrap md:overflow-visible md:pb-0 md:pr-0 md:[mask-image:none]"
             role="group"
             aria-label="প্রজেক্টের ধরন অনুযায়ী ছাঁকুন"
           >
@@ -398,6 +398,31 @@ export default function ProjectsSection() {
                         </>
                       ) : null}
                     </div>
+                    {selectedProject.gallery.length > 1 ? (
+                      <div
+                        className="mt-4 flex items-center gap-2"
+                        role="group"
+                        aria-label="নমুনা ছবি নির্বাচন করুন"
+                      >
+                        {selectedProject.gallery.map((src, index) => (
+                          <button
+                            key={src}
+                            type="button"
+                            onClick={() => {
+                              setGalleryIndex(index);
+                              syncProjectUrl(selectedProject.slug, index);
+                            }}
+                            aria-label={`${formatNumber.format(index + 1)} নমুনা ছবি দেখুন`}
+                            aria-pressed={galleryIndex === index}
+                            className={`h-1.5 w-8 transition-colors duration-200 ${
+                              galleryIndex === index
+                                ? "bg-charcoal"
+                                : "bg-sand hover:bg-stone"
+                            }`}
+                          />
+                        ))}
+                      </div>
+                    ) : null}
                   </div>
 
                   <div className="mt-7 flex items-center justify-between gap-3 border-t border-sand pt-5 text-sm">

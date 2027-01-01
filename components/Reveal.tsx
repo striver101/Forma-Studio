@@ -22,7 +22,7 @@ export default function Reveal({ children, className = "", delay = 0 }: RevealPr
     if (rect.top < window.innerHeight * 0.92) return;
 
     element.dataset.animate = "pending";
-    element.style.transitionDelay = `${delay}ms`;
+    element.style.transitionDelay = `${Math.min(delay, 120)}ms`;
 
     const observer = new IntersectionObserver(
       ([entry]) => {

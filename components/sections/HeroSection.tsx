@@ -1,5 +1,6 @@
 import Image from "next/image";
-import { ArrowUpRight, MessageCircle } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
+import WhatsAppIcon from "@/components/WhatsAppIcon";
 import { hero, siteInfo } from "@/data/content";
 import Reveal from "@/components/Reveal";
 
@@ -41,7 +42,7 @@ export default function HeroSection() {
               rel="noopener noreferrer"
               className="mt-4 inline-flex min-h-[40px] items-center gap-2 text-sm font-semibold text-charcoal/85 underline decoration-sand underline-offset-4 transition-colors hover:text-charcoal hover:decoration-charcoal"
             >
-              <MessageCircle className="h-4 w-4" aria-hidden="true" />
+              <WhatsAppIcon className="h-4 w-4" />
               হোয়াটসঅ্যাপে কথা বলুন
             </a>
 

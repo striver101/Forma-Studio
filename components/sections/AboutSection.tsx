@@ -6,7 +6,7 @@ import SectionHeading from "@/components/SectionHeading";
 
 export default function AboutSection() {
   return (
-    <section id="about" className="scroll-mt-20 bg-warm py-20 lg:py-28">
+    <section id="about" className="scroll-mt-20 bg-warm py-20 lg:py-24">
       <div className="mx-auto max-w-[1200px] px-5 sm:px-8 lg:px-10">
         <SectionHeading eyebrow={about.eyebrow} title={about.title} />
 
